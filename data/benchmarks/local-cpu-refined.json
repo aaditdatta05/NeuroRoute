@@ -1,0 +1,4668 @@
+{
+  "id": "502e71faf74e4925ae92b63e95ab79d3",
+  "created_at": "2026-12-05T15:49:42.871083Z",
+  "dataset_version": "1.0.1",
+  "provider": "local",
+  "config": {
+    "provider": "local",
+    "endpoint": "https://api.openai.com/v1",
+    "fast_model": "mock-fast",
+    "capable_model": "mock-capable",
+    "verifier_model": "mock-verifier",
+    "fast_context": 8192,
+    "capable_context": 32768,
+    "fast_input_price": null,
+    "fast_output_price": null,
+    "capable_input_price": null,
+    "capable_output_price": null,
+    "verifier_input_price": null,
+    "verifier_output_price": null,
+    "quality_threshold": 0.65,
+    "fast_word_limit": 30,
+    "retrieval_threshold": 0.35,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_offline": true,
+    "model_cache": ".neuroroute\\hf-cache\\hub",
+    "local_model_revision": null,
+    "local_model_offline": true,
+    "local_cpu_threads": 4,
+    "chunk_chars": 750,
+    "chunk_overlap": 100,
+    "data_dir": ".neuroroute\\verification",
+    "budget": {
+      "seconds": 40.0,
+      "model_calls": 4,
+      "escalations": 1,
+      "retries": 1,
+      "max_cost": null,
+      "output_tokens": 96
+    },
+    "resolved_models": {
+      "fast": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "capable": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "verifier": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    "resolved_revisions": {
+      "HuggingFaceTB/SmolLM2-135M-Instruct": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "HuggingFaceTB/SmolLM2-360M-Instruct": "a10cc1512eabd3dde888204e902eca88bddb4951"
+    }
+  },
+  "runtime": {
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "neuroroute": "0.1.0",
+    "httpx": "0.29.0",
+    "faiss-cpu": "1.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.25.1",
+    "torch": "2.15.0"
+  },
+  "repetitions": 3,
+  "cases": [
+    {
+      "id": "simple",
+      "prompt": "What is the capital of Japan? Answer briefly.",
+      "expected_task": "general",
+      "capabilities": [
+        "language"
+      ],
+      "criteria": [
+        [
+          "Tokyo"
+        ]
+      ],
+      "reference": "Tokyo",
+      "expected_number": null,
+      "document": null,
+      "needs_citation": false
+    },
+    {
+      "id": "math",
+      "prompt": "Calculate (12 + 5) * 2",
+      "expected_task": "math",
+      "capabilities": [
+        "reasoning",
+        "math",
+        "tool"
+      ],
+      "criteria": [],
+      "reference": "34",
+      "expected_number": 34.0,
+      "document": null,
+      "needs_citation": false
+    },
+    {
+      "id": "coding",
+      "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+      "expected_task": "coding",
+      "capabilities": [
+        "coding",
+        "reasoning"
+      ],
+      "criteria": [
+        [
+          "def is_even"
+        ],
+        [
+          "% 2",
+          "%2"
+        ],
+        [
+          "== 0",
+          "==0"
+        ]
+      ],
+      "reference": "def is_even(n): return n % 2 == 0",
+      "expected_number": null,
+      "document": null,
+      "needs_citation": false
+    },
+    {
+      "id": "document",
+      "prompt": "What is the launch date for the Atlas project in the supplied document?",
+      "expected_task": "document",
+      "capabilities": [
+        "retrieval"
+      ],
+      "criteria": [
+        [
+          "September 9",
+          "9 September",
+          "Sep 9"
+        ]
+      ],
+      "reference": "September 9 with citation",
+      "expected_number": null,
+      "document": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+      "needs_citation": true
+    },
+    {
+      "id": "research",
+      "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+      "expected_task": "research",
+      "capabilities": [
+        "reasoning"
+      ],
+      "criteria": [
+        [
+          "confound",
+          "third variable",
+          "common cause"
+        ],
+        [
+          "causation",
+          "causal",
+          "cause"
+        ]
+      ],
+      "reference": "A confounding variable may influence both variables and create a noncausal association.",
+      "expected_number": null,
+      "document": null,
+      "needs_citation": false
+    },
+    {
+      "id": "tool",
+      "prompt": "Run Python expression: sum([4, 8, 12])",
+      "expected_task": "tool",
+      "capabilities": [
+        "tool"
+      ],
+      "criteria": [],
+      "reference": "24",
+      "expected_number": 24.0,
+      "document": null,
+      "needs_citation": false
+    },
+    {
+      "id": "complex",
+      "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+      "expected_task": "general",
+      "capabilities": [
+        "reasoning",
+        "verification"
+      ],
+      "criteria": [
+        [
+          "a and b",
+          "a+b",
+          "a + b",
+          "a, b"
+        ],
+        [
+          "c and d",
+          "c+d",
+          "c + d",
+          "c, d"
+        ],
+        [
+          "14"
+        ]
+      ],
+      "reference": "A+B and C+D each weigh 7 and yield value 14. Both are optimal.",
+      "expected_number": null,
+      "document": null,
+      "needs_citation": false
+    }
+  ],
+  "results": [
+    {
+      "case_id": "simple",
+      "repetition": 1,
+      "order": 1,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "df37c887db2f45f3b90a5777b925d4a6",
+        "created_at": "2026-12-05T15:45:40.742703Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.7533999159932137,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.06620003841817379,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 2878.1733000651,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.11080014519393444,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 2903.904999839142,
+        "error": null
+      }
+    },
+    {
+      "case_id": "simple",
+      "repetition": 1,
+      "order": 2,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "04cfc40c9aae43b9a778fad628ff3fb0",
+        "created_at": "2026-12-05T15:45:43.652168Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "fast",
+            "model": "fast",
+            "explanation": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1509999856352806,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.09440002031624317,
+            "input_summary": "adaptive",
+            "output_summary": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-135M-Instruct",
+            "status": "completed",
+            "duration_ms": 1216.024599969387,
+            "input_summary": "fast, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07500010542571545,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 1236.6003999486566,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 1,
+      "order": 3,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "e1fa352cd26847069ea841db86009ddb",
+        "created_at": "2026-12-05T15:45:44.893236Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "calculator"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.13859989121556282,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.05479995161294937,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "error": null
+          },
+          {
+            "component": "Tool · calculator",
+            "status": "completed",
+            "duration_ms": 0.20570005290210247,
+            "input_summary": "(12 + 5) * 2",
+            "output_summary": "34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.3822001162916422,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 19.960999954491854,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 1,
+      "order": 4,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "254d05eae1724e19b2399b6c6a532fbb",
+        "created_at": "2026-12-05T15:45:44.916438Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.12369989417493343,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.060900114476680756,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 3893.3568000793457,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "12 + 5 = 17\n17 * 2 = 34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.04569999873638153,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "12 + 5 = 17\n17 * 2 = 34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 54,
+          "output_tokens": 20,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 3912.8427000250667,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 1,
+      "order": 5,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "dfb8ebdbe52245d0807d0e514993243f",
+        "created_at": "2026-12-05T15:45:48.831650Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1401000190526247,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.0437998678535223,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11462.04650006257,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.06900005973875523,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11480.749999871477,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 1,
+      "order": 6,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "878f4e70539e42a388e66b4aedd8035e",
+        "created_at": "2026-12-05T15:46:00.317732Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1360001042485237,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.059499870985746384,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 9445.17540000379,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.03629992716014385,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 9461.850399849936,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 1,
+      "order": 7,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "ef1b3688036d4060887d79e441fd30b7",
+        "created_at": "2026-12-05T15:46:09.799970Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "adaptive",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "retrieval",
+            "model": "capable",
+            "explanation": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.07160007953643799,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.031000003218650818,
+            "input_summary": "adaptive",
+            "output_summary": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 1648.3247999567538,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 3232.89839993231,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Citation repair",
+            "status": "completed",
+            "duration_ms": 0.3870998043566942,
+            "input_summary": "Check draft against retrieved evidence",
+            "output_summary": "Used the unique source sentence confirming the requested date.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.039800070226192474,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.85,\"evidence_coverage\":1.0,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The Atlas project will launch on September 9. [D95ca04a0deac-1]",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.85,
+          "evidence_coverage": 1.0,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 4898.4628999605775,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 1,
+      "order": 8,
+      "mode": "baseline",
+      "score": 0.5,
+      "passed": false,
+      "criteria": [
+        true,
+        false
+      ],
+      "trace": {
+        "id": "e9ddaf058ba54557b3263a8efe71cd53",
+        "created_at": "2026-12-05T15:46:14.700241Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "baseline",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "uncertain",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.059399986639618874,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.02719997428357601,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 8.218599949032068,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 3258.0744000151753,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "uncertain",
+            "duration_ms": 0.030900118872523308,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"uncertain\",\"answer_confidence\":0.35,\"evidence_coverage\":0.0,\"verification\":null,\"findings\":[\"The answer lacks valid citations for the required evidence.\"]}",
+            "error": null
+          }
+        ],
+        "answer": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+        "assessment": {
+          "status": "uncertain",
+          "answer_confidence": 0.35,
+          "evidence_coverage": 0.0,
+          "verification": null,
+          "findings": [
+            "The answer lacks valid citations for the required evidence."
+          ]
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 3278.7134000100195,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 1,
+      "order": 9,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "ab22878e28d24f63a372e71f8cc8b91d",
+        "created_at": "2026-12-05T15:46:17.995118Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.06669992581009865,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.030099879950284958,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 6134.631899883971,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.0801000278443098,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 6146.717499941587,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 1,
+      "order": 10,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "42c81956c63942d59512d342bc5d1692",
+        "created_at": "2026-12-05T15:46:24.145129Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09779981337487698,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.06610015407204628,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11013.999999966472,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05630007945001125,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11030.742200091481,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 1,
+      "order": 11,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "1560de5301724f338168b86c0e3c0085",
+        "created_at": "2026-12-05T15:46:35.188737Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected python.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "python"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09309989400207996,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04939991049468517,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected python.",
+            "error": null
+          },
+          {
+            "component": "Tool · python",
+            "status": "completed",
+            "duration_ms": 0.34389994107186794,
+            "input_summary": "sum([4, 8, 12])",
+            "output_summary": "24",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07349997758865356,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "24",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 17.423999961465597,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 1,
+      "order": 12,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false
+      ],
+      "trace": {
+        "id": "2834f5b04c6a44f49b0e3878b269e382",
+        "created_at": "2026-12-05T15:46:35.209021Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.10409997776150703,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04429998807609081,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 4194.0470999106765,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The sum of the numbers in the list [4, 8, 12] is 30.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05779997445642948,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The sum of the numbers in the list [4, 8, 12] is 30.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 58,
+          "output_tokens": 24,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 4209.99600016512,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 1,
+      "order": 13,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false,
+        false,
+        false
+      ],
+      "trace": {
+        "id": "c5c65ef89a274d23a0f358dcc53ebc64",
+        "created_at": "2026-12-05T15:46:39.422125Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.12700003571808338,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04830001853406429,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 13724.646199960262,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.06410013884305954,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 13743.066899944097,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 1,
+      "order": 14,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "8fb3ea50b0634bc8a789b8abefa1c58f",
+        "created_at": "2026-12-05T15:46:53.170611Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The selection problem can be verified by enumerating all candidate combinations.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "selection"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.12729992158710957,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.27439999394118786,
+            "input_summary": "adaptive",
+            "output_summary": "The selection problem can be verified by enumerating all candidate combinations.",
+            "error": null
+          },
+          {
+            "component": "Tool · selection",
+            "status": "completed",
+            "duration_ms": 0.13189995661377907,
+            "input_summary": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+            "output_summary": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.046900007873773575,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 15.849299961701035,
+        "error": null
+      }
+    },
+    {
+      "case_id": "simple",
+      "repetition": 2,
+      "order": 15,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "5c716661bc9d4fd696ae7db243ec0aed",
+        "created_at": "2026-12-05T15:46:53.189229Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "fast",
+            "model": "fast",
+            "explanation": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.07389998063445091,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.05810009315609932,
+            "input_summary": "adaptive",
+            "output_summary": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-135M-Instruct",
+            "status": "completed",
+            "duration_ms": 1186.982800019905,
+            "input_summary": "fast, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07869978435337543,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 1205.2544001489878,
+        "error": null
+      }
+    },
+    {
+      "case_id": "simple",
+      "repetition": 2,
+      "order": 16,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "18db037572bb402382680ee2da29df15",
+        "created_at": "2026-12-05T15:46:54.397446Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.14730007387697697,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.056900084018707275,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 2732.4892000760883,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.18070009537041187,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 2753.4509000834078,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 2,
+      "order": 17,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "f6088c752eab4f99b1e7e27acdc98180",
+        "created_at": "2026-12-05T15:46:57.154943Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.11150003410875797,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04630000330507755,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 3847.0870999153703,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "12 + 5 = 17\n17 * 2 = 34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.0467000063508749,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "12 + 5 = 17\n17 * 2 = 34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 54,
+          "output_tokens": 20,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 3862.9956000950187,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 2,
+      "order": 18,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "5e545a36f9094976a49a442bce153377",
+        "created_at": "2026-12-05T15:47:01.020543Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "calculator"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1121999230235815,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.049999915063381195,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "error": null
+          },
+          {
+            "component": "Tool · calculator",
+            "status": "completed",
+            "duration_ms": 0.16089994460344315,
+            "input_summary": "(12 + 5) * 2",
+            "output_summary": "34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.04760012961924076,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 15.45279985293746,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 2,
+      "order": 19,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "9b0e66e514c64271a6c81851d613ae7b",
+        "created_at": "2026-12-05T15:47:01.039153Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09920005686581135,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.0513000413775444,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11336.091300006956,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.08059991523623466,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11354.016000172123,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 2,
+      "order": 20,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "6d879381156e416ab1ac8cb12b56a162",
+        "created_at": "2026-12-05T15:47:12.396203Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.3152000717818737,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04610000178217888,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11572.207199875265,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07269997149705887,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11592.532000038773,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 2,
+      "order": 21,
+      "mode": "baseline",
+      "score": 0.5,
+      "passed": false,
+      "criteria": [
+        true,
+        false
+      ],
+      "trace": {
+        "id": "e445ef40318a47e785d058faaf3aa38b",
+        "created_at": "2026-12-05T15:47:23.991427Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "baseline",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "uncertain",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.14970009215176105,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.05879998207092285,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 16.993500059470534,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 6624.402800109237,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "uncertain",
+            "duration_ms": 0.05819997750222683,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"uncertain\",\"answer_confidence\":0.35,\"evidence_coverage\":0.0,\"verification\":null,\"findings\":[\"The answer lacks valid citations for the required evidence.\"]}",
+            "error": null
+          }
+        ],
+        "answer": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+        "assessment": {
+          "status": "uncertain",
+          "answer_confidence": 0.35,
+          "evidence_coverage": 0.0,
+          "verification": null,
+          "findings": [
+            "The answer lacks valid citations for the required evidence."
+          ]
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 6664.054099936038,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 2,
+      "order": 22,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "d770bd553a724bb391fd0619193b0376",
+        "created_at": "2026-12-05T15:47:30.659233Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "adaptive",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "retrieval",
+            "model": "capable",
+            "explanation": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.4118999931961298,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.0412999652326107,
+            "input_summary": "adaptive",
+            "output_summary": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 16.392000019550323,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 6777.245400007814,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Citation repair",
+            "status": "completed",
+            "duration_ms": 0.14030002057552338,
+            "input_summary": "Check draft against retrieved evidence",
+            "output_summary": "Used the unique source sentence confirming the requested date.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05469983443617821,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.85,\"evidence_coverage\":1.0,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The Atlas project will launch on September 9. [D95ca04a0deac-1]",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.85,
+          "evidence_coverage": 1.0,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 6818.735299864784,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 2,
+      "order": 23,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "11e554e3242e463f80c710b7efe34889",
+        "created_at": "2026-12-05T15:47:37.482358Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.20679994486272335,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.06669992581009865,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11074.757699854672,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.0754999928176403,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11093.393399845809,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 2,
+      "order": 24,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "00440a4e770849b2b388afff01ac5e42",
+        "created_at": "2026-12-05T15:47:48.579224Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1520998775959015,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.03950018435716629,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 10885.774899972603,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.08679996244609356,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 10904.915600083768,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 2,
+      "order": 25,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false
+      ],
+      "trace": {
+        "id": "68f99a5c65ba4a6cb7c0dacd260af49f",
+        "created_at": "2026-12-05T15:47:59.487265Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.0934000127017498,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.061400001868605614,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 4258.922199951485,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The sum of the numbers in the list [4, 8, 12] is 30.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.04109996370971203,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The sum of the numbers in the list [4, 8, 12] is 30.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 58,
+          "output_tokens": 24,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 4276.767200091854,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 2,
+      "order": 26,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "c396d2c6f4704232aac96cb8c7c23ade",
+        "created_at": "2026-12-05T15:48:03.767411Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected python.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "python"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.13640010729432106,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04840013571083546,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected python.",
+            "error": null
+          },
+          {
+            "component": "Tool · python",
+            "status": "completed",
+            "duration_ms": 0.13870000839233398,
+            "input_summary": "sum([4, 8, 12])",
+            "output_summary": "24",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07309997454285622,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "24",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 16.901099821552634,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 2,
+      "order": 27,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "a67a5906dc8d41938e21d9dcd5e85d60",
+        "created_at": "2026-12-05T15:48:03.807386Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The selection problem can be verified by enumerating all candidate combinations.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "selection"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1463000662624836,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.08059991523623466,
+            "input_summary": "adaptive",
+            "output_summary": "The selection problem can be verified by enumerating all candidate combinations.",
+            "error": null
+          },
+          {
+            "component": "Tool · selection",
+            "status": "completed",
+            "duration_ms": 0.12360000982880592,
+            "input_summary": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+            "output_summary": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.038800062611699104,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 14.900099951773882,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 2,
+      "order": 28,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false,
+        false,
+        false
+      ],
+      "trace": {
+        "id": "b7d34d1434b4431380691cc6cd68ac66",
+        "created_at": "2026-12-05T15:48:03.825494Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.12740003876388073,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.2419000957161188,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 13771.02529979311,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.06459979340434074,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 13787.859300151467,
+        "error": null
+      }
+    },
+    {
+      "case_id": "simple",
+      "repetition": 3,
+      "order": 29,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "992760140e06448ca7851dbfee06254e",
+        "created_at": "2026-12-05T15:48:17.616557Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.11630007065832615,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04509999416768551,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 2727.186999982223,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05159992724657059,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 2745.6269001122564,
+        "error": null
+      }
+    },
+    {
+      "case_id": "simple",
+      "repetition": 3,
+      "order": 30,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "6e2d1879c1b140d68c981816a619448d",
+        "created_at": "2026-12-05T15:48:20.366642Z",
+        "request": {
+          "prompt": "What is the capital of Japan? Answer briefly.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "language"
+          ],
+          "estimated_input_tokens": 12,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "fast",
+            "model": "fast",
+            "explanation": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.1392001286149025,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"language\"],\"estimated_input_tokens\":12,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.0830001663416624,
+            "input_summary": "adaptive",
+            "output_summary": "The request is short and has a low assessed risk. Selected HuggingFaceTB/SmolLM2-135M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-135M-Instruct",
+            "status": "completed",
+            "duration_ms": 1214.559799991548,
+            "input_summary": "fast, output ceiling 96",
+            "output_summary": "The capital of Japan is Tokyo.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.06409990601241589,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The capital of Japan is Tokyo.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 53,
+          "output_tokens": 8,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 1234.9197999574244,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 3,
+      "order": 31,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "9ecb5f8808f841d8aa519e672c94b1d5",
+        "created_at": "2026-12-05T15:48:21.604509Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "calculator"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.11429982259869576,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04220008850097656,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected calculator.",
+            "error": null
+          },
+          {
+            "component": "Tool · calculator",
+            "status": "completed",
+            "duration_ms": 0.15480001457035542,
+            "input_summary": "(12 + 5) * 2",
+            "output_summary": "34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05450006574392319,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 18.344299867749214,
+        "error": null
+      }
+    },
+    {
+      "case_id": "math",
+      "repetition": 3,
+      "order": 32,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "190f65b9d666456695c0d972d3d0dd5d",
+        "created_at": "2026-12-05T15:48:21.639279Z",
+        "request": {
+          "prompt": "Calculate (12 + 5) * 2",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "math",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language",
+            "reasoning",
+            "math"
+          ],
+          "estimated_input_tokens": 6,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09840005077421665,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"math\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\",\"reasoning\",\"math\"],\"estimated_input_tokens\":6,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04020007327198982,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 4005.0158000085503,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "12 + 5 = 17\n17 * 2 = 34",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.05619996227324009,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "12 + 5 = 17\n17 * 2 = 34",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 54,
+          "output_tokens": 20,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 4023.0207999702543,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 3,
+      "order": 33,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "010052afa7a34a0ba96b2c9608505398",
+        "created_at": "2026-12-05T15:48:25.666754Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.11240015737712383,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04549999721348286,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11315.240999916568,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.11160015128552914,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11333.726699929684,
+        "error": null
+      }
+    },
+    {
+      "case_id": "coding",
+      "repetition": 3,
+      "order": 34,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "3d3dbf676c0f4079a84429e066cf2c01",
+        "created_at": "2026-12-05T15:48:37.003113Z",
+        "request": {
+          "prompt": "Write a Python function named is_even that returns whether an integer is divisible by two.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "coding",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "coding"
+          ],
+          "estimated_input_tokens": 23,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09009987115859985,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"coding\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"coding\"],\"estimated_input_tokens\":23,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04889979027211666,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11768.303700024262,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.08030002936720848,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\nThis function uses the modulus operator (`%`) to find the remainder of the division of `n` by 2. If the remainder is 0, then `n` is even.\n\nNote: This function assumes that the input is an integer. If you want to handle other types of numbers, you'll need to add additional error checking.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11785.063399933279,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 3,
+      "order": 35,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "b19c2803c4d24cd69b90bc0a495f2bf7",
+        "created_at": "2026-12-05T15:48:48.791374Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "adaptive",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "retrieval",
+            "model": "capable",
+            "explanation": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.21409988403320312,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.09050010703504086,
+            "input_summary": "adaptive",
+            "output_summary": "The answer needs evidence from an external source. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 19.203400006517768,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 6889.961000066251,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Citation repair",
+            "status": "completed",
+            "duration_ms": 0.12449990026652813,
+            "input_summary": "Check draft against retrieved evidence",
+            "output_summary": "Used the unique source sentence confirming the requested date.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.08539995178580284,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.85,\"evidence_coverage\":1.0,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The Atlas project will launch on September 9. [D95ca04a0deac-1]",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.85,
+          "evidence_coverage": 1.0,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 6937.261099927127,
+        "error": null
+      }
+    },
+    {
+      "case_id": "document",
+      "repetition": 3,
+      "order": 36,
+      "mode": "baseline",
+      "score": 0.5,
+      "passed": false,
+      "criteria": [
+        true,
+        false
+      ],
+      "trace": {
+        "id": "83be22ae582a4ccdb4682d83c3e3c823",
+        "created_at": "2026-12-05T15:48:55.731434Z",
+        "request": {
+          "prompt": "What is the launch date for the Atlas project in the supplied document?",
+          "mode": "baseline",
+          "documents": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ]
+        },
+        "provider": "local",
+        "status": "uncertain",
+        "classification": {
+          "task": "document",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "retrieval"
+          ],
+          "estimated_input_tokens": 18,
+          "expected_output_tokens": 512,
+          "required_context": [
+            "95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67"
+          ],
+          "budget_tier": "medium",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": true,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.0967998057603836,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"document\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"retrieval\"],\"estimated_input_tokens\":18,\"expected_output_tokens\":512,\"required_context\":[\"95ca04a0deaca28d9e3494cd36bc43b3811dfcc4c8145a2e93ec5048eec59f67\"],\"budget_tier\":\"medium\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04260009154677391,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Tool · retrieve",
+            "status": "completed",
+            "duration_ms": 16.215400071814656,
+            "input_summary": "What is the launch date for the Atlas project in the supplied document?",
+            "output_summary": "1 source chunks",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 6449.284799862653,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "uncertain",
+            "duration_ms": 0.05979998968541622,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"uncertain\",\"answer_confidence\":0.35,\"evidence_coverage\":0.0,\"verification\":null,\"findings\":[\"The answer lacks valid citations for the required evidence.\"]}",
+            "error": null
+          }
+        ],
+        "answer": "\"launch date for the Atlas project in the supplied document: September 9. A retrospective is scheduled for October 14.\"",
+        "assessment": {
+          "status": "uncertain",
+          "answer_confidence": 0.35,
+          "evidence_coverage": 0.0,
+          "verification": null,
+          "findings": [
+            "The answer lacks valid citations for the required evidence."
+          ]
+        },
+        "sources": [
+          {
+            "id": "D95ca04a0deac-1",
+            "name": "document.txt",
+            "text": "The Atlas project will launch on September 9. A retrospective is scheduled for October 14.",
+            "page": null,
+            "relevance": 0.8388863801956177,
+            "url": null
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 27,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 6490.145599935204,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 3,
+      "order": 37,
+      "mode": "baseline",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "660c60fb62ec40ec8e797170b08908af",
+        "created_at": "2026-12-05T15:49:02.224364Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.07129996083676815,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.05329982377588749,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11084.980299929157,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.12329989112913609,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11103.34079992026,
+        "error": null
+      }
+    },
+    {
+      "case_id": "research",
+      "repetition": 3,
+      "order": 38,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true
+      ],
+      "trace": {
+        "id": "3e803b7c544744de842720bece3e356a",
+        "created_at": "2026-12-05T15:49:13.332109Z",
+        "request": {
+          "prompt": "In research studies, why can correlation fail to establish causation? Discuss one source of bias.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "research",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning"
+          ],
+          "estimated_input_tokens": 25,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.7100000000000001
+        },
+        "routes": [
+          {
+            "pathway": "reasoning",
+            "model": "capable",
+            "explanation": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.224800081923604,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"research\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\"],\"estimated_input_tokens\":25,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.7100000000000001}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.0825000461190939,
+            "input_summary": "adaptive",
+            "output_summary": "The task features warrant a model with reasoning capability. Selected HuggingFaceTB/SmolLM2-360M-Instruct from available models within the route constraints.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 11545.85239989683,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07790001109242439,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Correlation can fail to establish causation because it only shows a statistical relationship between two variables, but it does not necessarily imply a causal link. There are several reasons why correlation can fail to establish causation:\n\n1. **Common underlying factor**: Two variables may be correlated because they are both influenced by a third variable, known as a confounding variable. For example, the correlation between ice cream sales and the number of people wearing shorts may be due to the fact that both are influenced by",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 11570.03950001672,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 3,
+      "order": 39,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true
+      ],
+      "trace": {
+        "id": "36ac640389c7483888e2be9ab6488d50",
+        "created_at": "2026-12-05T15:49:24.905377Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The request contains an expression that can be evaluated directly. Selected python.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "python"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.10920013301074505,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.05779997445642948,
+            "input_summary": "adaptive",
+            "output_summary": "The request contains an expression that can be evaluated directly. Selected python.",
+            "error": null
+          },
+          {
+            "component": "Tool · python",
+            "status": "completed",
+            "duration_ms": 0.14249980449676514,
+            "input_summary": "sum([4, 8, 12])",
+            "output_summary": "24",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.1555001363158226,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "24",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 26.856000069528818,
+        "error": null
+      }
+    },
+    {
+      "case_id": "tool",
+      "repetition": 3,
+      "order": 40,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false
+      ],
+      "trace": {
+        "id": "f2637e52f3e24641bf35c8f34a63b2c4",
+        "created_at": "2026-12-05T15:49:24.935280Z",
+        "request": {
+          "prompt": "Run Python expression: sum([4, 8, 12])",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "tool",
+          "complexity": "low",
+          "risk": "low",
+          "capabilities": [
+            "tool",
+            "language"
+          ],
+          "estimated_input_tokens": 10,
+          "expected_output_tokens": 128,
+          "required_context": [],
+          "budget_tier": "low",
+          "routing_confidence": 0.9
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.09549991227686405,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"tool\",\"complexity\":\"low\",\"risk\":\"low\",\"capabilities\":[\"tool\",\"language\"],\"estimated_input_tokens\":10,\"expected_output_tokens\":128,\"required_context\":[],\"budget_tier\":\"low\",\"routing_confidence\":0.9}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.04870002157986164,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 4459.162299986929,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "The sum of the numbers in the list [4, 8, 12] is 30.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.07459986954927444,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "The sum of the numbers in the list [4, 8, 12] is 30.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 58,
+          "output_tokens": 24,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 4476.205399958417,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 3,
+      "order": 41,
+      "mode": "baseline",
+      "score": 0.0,
+      "passed": false,
+      "criteria": [
+        false,
+        false,
+        false
+      ],
+      "trace": {
+        "id": "a1248fbbf5194b9e99e6e925c59d6352",
+        "created_at": "2026-12-05T15:49:29.415687Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "baseline",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "baseline",
+            "model": "capable",
+            "explanation": "Fixed baseline uses the configured capable model for every request.",
+            "retrieval": false,
+            "verification": false,
+            "tool": null
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.12809992767870426,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.039499951526522636,
+            "input_summary": "baseline",
+            "output_summary": "Fixed baseline uses the configured capable model for every request.",
+            "error": null
+          },
+          {
+            "component": "Model · HuggingFaceTB/SmolLM2-360M-Instruct",
+            "status": "completed",
+            "duration_ms": 13353.290099883452,
+            "input_summary": "capable, output ceiling 96",
+            "output_summary": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.06760004907846451,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.75,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "To optimize the given puzzle, we need to maximize the value under the total weight limit of 7. The items to maximize value are A (weight 4 and value 8) and C (weight 2 and value 5).\n\nThe value of A is 4 * 8 = 32, and the value of C is 2 * 5 = 10.\n\nThe total weight limit is 7, so we can maximize the",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.75,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 96,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": null,
+          "estimated_tokens": false
+        },
+        "latency_ms": 13370.654300088063,
+        "error": null
+      }
+    },
+    {
+      "case_id": "complex",
+      "repetition": 3,
+      "order": 42,
+      "mode": "adaptive",
+      "score": 1.0,
+      "passed": true,
+      "criteria": [
+        true,
+        true,
+        true
+      ],
+      "trace": {
+        "id": "af8ced85f6064dbeb83c263afaf62856",
+        "created_at": "2026-12-05T15:49:42.789597Z",
+        "request": {
+          "prompt": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+          "mode": "adaptive",
+          "documents": []
+        },
+        "provider": "local",
+        "status": "completed",
+        "classification": {
+          "task": "general",
+          "complexity": "medium",
+          "risk": "low",
+          "capabilities": [
+            "language",
+            "reasoning",
+            "verification"
+          ],
+          "estimated_input_tokens": 65,
+          "expected_output_tokens": 512,
+          "required_context": [],
+          "budget_tier": "medium",
+          "routing_confidence": 0.55
+        },
+        "routes": [
+          {
+            "pathway": "tool",
+            "model": null,
+            "explanation": "The selection problem can be verified by enumerating all candidate combinations.",
+            "retrieval": false,
+            "verification": false,
+            "tool": "selection"
+          }
+        ],
+        "events": [
+          {
+            "component": "Classifier",
+            "status": "completed",
+            "duration_ms": 0.11619995348155499,
+            "input_summary": "Request features",
+            "output_summary": "{\"task\":\"general\",\"complexity\":\"medium\",\"risk\":\"low\",\"capabilities\":[\"language\",\"reasoning\",\"verification\"],\"estimated_input_tokens\":65,\"expected_output_tokens\":512,\"required_context\":[],\"budget_tier\":\"medium\",\"routing_confidence\":0.55}",
+            "error": null
+          },
+          {
+            "component": "Router",
+            "status": "completed",
+            "duration_ms": 0.08439994417130947,
+            "input_summary": "adaptive",
+            "output_summary": "The selection problem can be verified by enumerating all candidate combinations.",
+            "error": null
+          },
+          {
+            "component": "Tool · selection",
+            "status": "completed",
+            "duration_ms": 0.08960021659731865,
+            "input_summary": "Independently verify this optimization puzzle. Pick exactly two different items to maximize value under a total weight limit of 7. A has weight 4 and value 8, B has weight 3 and value 6, C has weight 2 and value 5, and D has weight 5 and value 9. Explain ties.",
+            "output_summary": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+            "error": null
+          },
+          {
+            "component": "Evaluator",
+            "status": "completed",
+            "duration_ms": 0.04789978265762329,
+            "input_summary": "Evaluate answer and supporting signals",
+            "output_summary": "{\"status\":\"completed\",\"answer_confidence\":0.95,\"evidence_coverage\":null,\"verification\":null,\"findings\":[]}",
+            "error": null
+          }
+        ],
+        "answer": "Maximum value: 14. Optimal selections: A + B (weight 7); C + D (weight 7). Checked 4 feasible selections.",
+        "assessment": {
+          "status": "completed",
+          "answer_confidence": 0.95,
+          "evidence_coverage": null,
+          "verification": null,
+          "findings": []
+        },
+        "sources": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "model_calls": 0,
+          "tool_calls": 1,
+          "escalations": 0,
+          "retries": 0,
+          "estimated_cost": 0.0,
+          "estimated_tokens": false
+        },
+        "latency_ms": 15.367999905720353,
+        "error": null
+      }
+    }
+  ]
+}
